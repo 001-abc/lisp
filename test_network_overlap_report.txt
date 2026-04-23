@@ -1,0 +1,112 @@
+RELATÓRIO DE SOBREPOSIÇÕES
+============================================================
+
+ESTATÍSTICAS:
+  Total de grupos: 5
+  Total de entidades envolvidas: 10
+  Tamanho médio dos grupos: 2.00
+  Maior grupo: 2 entidades
+
+POR TIPO DE SOBREPOSIÇÃO:
+  exact: 0 grupos
+  partial: 0 grupos
+  different_layers: 5 grupos
+
+POR TIPO DE ENTIDADE:
+  LINE: 2
+  LWPOLYLINE: 2
+  POINT: 2
+  CIRCLE: 2
+  ARC: 2
+
+============================================================
+DETALHAMENTO DOS GRUPOS
+============================================================
+
+GRUPO 1 - Tipo: different_layers, Confiança: 70.00%
+----------------------------------------
+  ID: 33
+    Tipo: LINE
+    Layer: AGUA
+    Handle: 33
+    Start: (0.000, 0.000, 0.000)
+    End: (10.000, 0.000, 0.000)
+    Length: 10.000
+
+  ID: 34
+    Tipo: LINE
+    Layer: DUPLICADAS
+    Handle: 34
+    Start: (0.000, 0.000, 0.000)
+    End: (10.000, 0.000, 0.000)
+    Length: 10.000
+
+
+GRUPO 2 - Tipo: different_layers, Confiança: 70.00%
+----------------------------------------
+  ID: 36
+    Tipo: LWPOLYLINE
+    Layer: ESGOTO
+    Handle: 36
+    Vertices: 3
+    Closed: False
+    Length: 15.000
+
+  ID: 37
+    Tipo: LWPOLYLINE
+    Layer: DUPLICADAS
+    Handle: 37
+    Vertices: 3
+    Closed: False
+    Length: 15.000
+
+
+GRUPO 3 - Tipo: different_layers, Confiança: 40.00%
+----------------------------------------
+  ID: 3C
+    Tipo: POINT
+    Layer: CONEXOES
+    Handle: 3C
+    Position: (50.000, 50.000, 0.000)
+
+  ID: 3D
+    Tipo: POINT
+    Layer: DUPLICADAS
+    Handle: 3D
+    Position: (50.000, 50.000, 0.000)
+
+
+GRUPO 4 - Tipo: different_layers, Confiança: 40.00%
+----------------------------------------
+  ID: 38
+    Tipo: CIRCLE
+    Layer: AGUA
+    Handle: 38
+    Center: (20.000, 20.000, 0.000)
+    Radius: 5.000
+
+  ID: 39
+    Tipo: CIRCLE
+    Layer: DUPLICADAS
+    Handle: 39
+    Center: (20.000, 20.000, 0.000)
+    Radius: 5.000
+
+
+GRUPO 5 - Tipo: different_layers, Confiança: 40.00%
+----------------------------------------
+  ID: 3A
+    Tipo: ARC
+    Layer: ESGOTO
+    Handle: 3A
+    Center: (30.000, 30.000, 0.000)
+    Radius: 3.000
+
+  ID: 3B
+    Tipo: ARC
+    Layer: DUPLICADAS
+    Handle: 3B
+    Center: (30.000, 30.000, 0.000)
+    Radius: 3.000
+
+

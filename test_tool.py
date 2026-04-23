@@ -6,6 +6,11 @@ Cria um arquivo DXF de exemplo e executa as análises.
 import os
 import sys
 
+# Adiciona o diretório do script ao PATH para encontrar os módulos
+script_dir = os.path.dirname(os.path.abspath(__file__))
+if script_dir not in sys.path:
+    sys.path.insert(0, script_dir)
+
 
 def create_test_dxf():
     """Cria um arquivo DXF de teste com elementos sobrepostos e conexões problemáticas."""
@@ -168,6 +173,32 @@ def run_tests():
     conn_report_path = test_file.replace('.dxf', '_connection_report.txt')
     analyzer.export_report(conn_report_path)
     print(f"\nRelatório de conexões salvo: {conn_report_path}")
+    
+    # Testa marcação visual
+    print("\n" + "=" * 60)
+    print("TESTE 4: Marcação Visual dos Problemas")
+    print("=" * 60)
+    
+    from visual_marker import mark_problems_in_dxf
+    
+    marked_output = test_file.replace('.dxf', '_marked.dxf')
+    
+    total_marks = mark_problems_in_dxf(
+        input_dxf_path=test_file,
+        output_dxf_path=marked_output,
+        overlap_groups=groups,
+        connection_issues=issues,
+        overlap_radius=2.0,
+        connection_radius=1.0,
+        create_clouds=False  # Use True para revision clouds em vez de círculos
+    )
+    
+    print(f"\nTotal de marcações criadas: {total_marks}")
+    print(f"DXF com marcações salvo: {marked_output}")
+    print("\nDica: Abra o arquivo _marked.dxf no AutoCAD e:")
+    print("  - Layers AUDIT_OVERLAPS mostram sobreposições (vermelho/amarelo/azul)")
+    print("  - Layers AUDIT_CONNECTIONS mostram problemas de conexão (vermelho/amarelo)")
+    print("  - Desligue layers desnecessários para melhor visualização")
     
     print("\n" + "=" * 60)
     print("TODOS OS TESTES FORAM EXECUTADOS COM SUCESSO!")

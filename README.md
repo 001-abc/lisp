@@ -21,6 +21,19 @@ Ferramenta para revisão de cadastros de redes de água e esgotos no AutoCAD.
 - Modo dry-run para simulação antes de aplicar mudanças
 - Gera relatórios com todas as questões encontradas
 
+### 3. Marcação Visual Automática ⭐ NOVO
+- **Cria marcações visuais no próprio DXF** para facilitar a localização dos problemas
+- Gera círculos ou revision clouds ao redor de cada problema detectado
+- Organiza em layers separados:
+  - `AUDIT_OVERLAPS`: Marca sobreposições (cores por tipo)
+  - `AUDIT_CONNECTIONS`: Marca problemas de conexão
+- Cores automáticas:
+  - Vermelho: Problemas críticos (sobreposições exatas, conexões desconectadas)
+  - Amarelo: Atenção (sobreposições parciais, conexões próximas)
+  - Azul claro: Diferentes layers (sobreposições entre layers)
+- Tamanho automático baseado na extensão do problema
+- Ideal para desenhos grandes com milhares de entidades
+
 ## Requisitos
 
 - Python 3.8+
@@ -71,11 +84,33 @@ python main.py -i arquivo.dxf -o --overlap-report minhas_sobreposicoes.txt
 python main.py -i arquivo.dxf -c --connection-report minhas_conexoes.txt
 ```
 
+#### Marcar problemas visualmente no DXF (NOVO):
+```bash
+# Marca com círculos coloridos
+python marcar_problemas.py rede.dxf
+
+# Marca com revision clouds
+python marcar_problemas.py rede.dxf --clouds
+
+# Ajusta tolerância e tamanhos das marcações
+python marcar_problemas.py rede.dxf --tolerance 0.05 --overlap-radius 3 --connection-radius 1.5
+
+# Especifica layers de connection points
+python marcar_problemas.py rede.dxf --connection-layers CONEXOES PONTOS
+
+# Marca apenas conexões (ignora sobreposições)
+python marcar_problemas.py rede.dxf --no-overlaps
+
+# Define nome do arquivo de saída
+python marcar_problemas.py rede.dxf --output rede_auditado.dxf
+```
+
 ### Via Script Python
 
 ```python
 from overlap_detector import detect_overlaps_from_dxf
 from connection_fixer import analyze_connections_from_dxf
+from visual_marker import mark_problems_in_dxf
 
 # Detectar sobreposições
 detector, groups = detect_overlaps_from_dxf('rede.dxf', tolerance=0.001)
@@ -98,6 +133,15 @@ print(f"Correções aplicadas: {len(fixes)}")
 # Exportar relatórios
 detector.export_report('relatorio_overlaps.txt')
 analyzer.export_report('relatorio_conexoes.txt')
+
+# Marcar problemas visualmente no DXF (NOVO)
+mark_problems_in_dxf(
+    input_dxf_path='rede.dxf',
+    output_dxf_path='rede_marcado.dxf',
+    overlap_groups=groups,
+    connection_issues=issues,
+    create_clouds=False  # True para revision clouds
+)
 ```
 
 ### Teste Rápido
@@ -114,6 +158,8 @@ python test_tool.py
 ├── cad_entities.py         # Classes de entidades CAD (Line, Polyline, Point, etc.)
 ├── overlap_detector.py     # Módulo de detecção de sobreposições
 ├── connection_fixer.py     # Módulo de correção de conexões
+├── visual_marker.py        # Módulo de marcação visual (NOVO)
+├── marcar_problemas.py     # Script CLI para marcar problemas (NOVO)
 ├── test_tool.py            # Script de teste com exemplos
 ├── requirements.txt        # Dependências
 └── README.md              # Este arquivo
@@ -143,6 +189,14 @@ Analisa e corrige conexões:
 - Classificação: connected, nearby, disconnected
 - Correção automática com snap aos points
 - Relatórios com sugestões de correção
+
+### visual_marker.py (NOVO)
+Cria marcações visuais em arquivos DXF:
+- Gera círculos ou revision clouds ao redor de problemas
+- Organiza em layers separados (AUDIT_OVERLAPS, AUDIT_CONNECTIONS)
+- Cores automáticas baseadas no tipo/severidade do problema
+- Tamanhos adaptativos baseados na extensão do problema
+- Exporta DXF marcado pronto para visualização no AutoCAD
 
 ## Formato dos Relatórios
 
